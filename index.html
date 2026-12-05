@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>休養診断</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    text-align:center;
+    background:#f5f5f5;
+    margin-top:100px;
+}
+
+h1{
+    font-size:3rem;
+}
+
+button{
+    padding:20px 50px;
+    font-size:2rem;
+    cursor:pointer;
+}
+
+#reason{
+    margin-top:60px;
+    font-size:2rem;
+    min-height:70px;
+}
+
+#result{
+    margin-top:40px;
+    font-size:5rem;
+    font-weight:bold;
+    color:red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>休養診断</h1>
+
+<button id="startButton">
+診断開始
+</button>
+
+<div id="reason"></div>
+<div id="result"></div>
+
+<script>
+
+const reasons = [
+"靴下を左右逆に履いてしまったから",
+"誰かの消しゴムが寿命を迎えたから",
+"人をダメにするクッションがダメになったから",
+"昨日食べたトムヤムクンが実はキムチチゲだったと判明したから",
+"瞑想中にタケモトピアノのCMがカットインしたから",
+"ポケモンマスターにならなくちゃだから",
+"赤信号に3回連続で捕まったから",
+"カラスにつつかれたから",
+"藤井風の新曲が凄すぎて湖西線が止まったから",
+"あの日先輩に告白した桜の木の下から死体が見つかったから",
+"オセロにアプデが入って赤と青が追加されたから",
+"クリスマスが楽しかった出来事を消し去るようにやってくるから",
+"こちらが深淵を覗くとき深淵もまたこちらを覗いているから",
+"かずやとたくやの見分けがつかなかったから",
+"「おととい来やがれ」と言われたがタイムマシンを持っていないので",
+"カップ焼きそばにお湯を入れる前にソースを入れてしまったから",
+"あと15日で誕生日だから",
+"隣の奴が国歌斉唱でこぶしを入れまくるから",
+"憧れることをやめたから",
+"冷蔵庫を開けたのに何を取りに来たか忘れたから",
+"逃走中にはぐれメタルが参戦したから",
+"ロゼッタストーンで水切りの世界記録に挑戦するから",
+"ハッピーパウダーを過剰摂取したから",
+"エアーマンが倒せないから",
+"初手でエクゾディアが揃わなかったため",
+"サザエさんじゃんけんに負けたから",
+"今年の恵方が北北東だったから",
+"tan1°は無理数だから",
+"野原しんのすけがライブのゲストに嵐を呼んだから",
+"エヴァに乗りたくないので",
+"冬眠カードを使われたため",
+"定置網に引っかかったため",
+"名前に使われている漢字だすべて象形文字だったため",
+"お箸がきれいに割れなかったから",
+"「ヮ」を救いたいから",
+"面接に金田一少年が来てすべてを察したから",
+"「マカロニサラダの日」が1月11日だから",
+"粗熱が全然取れないから",
+"お会計が999円だったから",
+"アームストロングとオングストロームの音の響きが似ているから",
+"シンガポールで地下鉄を作っているため",
+"借り物競争で「かけうどん」を引いたため",
+"机上の空論が机から降りたから",
+"五条悟と五条勝が人気投票したらどっちが勝つのか気になるから",
+"草むしり検定が会社補助の対象外だったから",
+"世界のどこかでプリンが揺れたから",
+"いつかなくしたジグソーパズルの最後のピースがワンピースの正体だったから",
+"現代に生まれた紀貫之がXで土佐日記を公開したらフェミニストに叩かれたから",
+"ラッキーカラーが鈍色だったから",
+"「ボートレース」が春の季語だから",
+"なんかそういう日だから"
+];
+
+const button = document.getElementById("startButton");
+const reason = document.getElementById("reason");
+const result = document.getElementById("result");
+
+button.addEventListener("click", () => {
+
+    button.disabled = true;
+    result.textContent = "";
+
+    let count = 0;
+
+    const roulette = setInterval(() => {
+
+        const random =
+        reasons[Math.floor(Math.random() * reasons.length)];
+
+        reason.textContent = "理由：" + random;
+
+        count++;
+
+        if(count > 25){
+
+            clearInterval(roulette);
+
+            result.textContent =
+            "あなたは休養が必要です";
+
+            button.disabled = false;
+        }
+
+    },100);
+
+});
+
+</script>
+
+</body>
+</html>
