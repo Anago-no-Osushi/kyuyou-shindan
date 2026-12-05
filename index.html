@@ -36,6 +36,21 @@ button{
     font-weight:bold;
     color:red;
 }
+
+#shareButton{
+    margin-top:30px;
+    padding:15px 30px;
+    font-size:1.5rem;
+    background:#000;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#shareButton:hover{
+    opacity:0.8;
+}
 </style>
 </head>
 
@@ -49,6 +64,10 @@ button{
 
 <div id="reason"></div>
 <div id="result"></div>
+
+<button id="shareButton" style="display:none;">
+    Xで共有
+</button>
 
 <script>
 
@@ -109,6 +128,10 @@ const reasons = [
 const button = document.getElementById("startButton");
 const reason = document.getElementById("reason");
 const result = document.getElementById("result");
+const shareButton =
+document.getElementById("shareButton");
+
+let selectedReason = "";
 
 button.addEventListener("click", () => {
 
@@ -130,13 +153,44 @@ button.addEventListener("click", () => {
 
             clearInterval(roulette);
 
+            selectedReason =
+            reasons[Math.floor(Math.random() * reasons.length)];
+
+            reason.textContent =
+            "理由：" + selectedReason;
+
             result.textContent =
             "あなたは休養が必要です";
+
+            shareButton.style.display = "inline-block";
 
             button.disabled = false;
         }
 
     },100);
+
+});
+
+shareButton.addEventListener("click", () => {
+
+    const text =
+`あなたは休養が必要です
+
+理由：${selectedReason}
+
+#休養診断`;
+
+    const url =
+"https://anago-no-osushi.github.io/kyuyou-shindan/";
+
+    window.open(
+        `https://twitter.com/intent/tweet?text=${
+            encodeURIComponent(text)
+        }&url=${
+            encodeURIComponent(url)
+        }`,
+        "_blank"
+    );
 
 });
 
